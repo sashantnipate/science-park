@@ -2,7 +2,7 @@ import { registerTerrainWalker } from './aframe-components/terrain-walker';
 import { registerRoverSnapper } from './aframe-components/rover-snapper';
 import { registerDebugTerrain } from './aframe-components/debug-terrain';
 import { registerAnimationDelayLoop } from './aframe-components/animation-delay-loop';
-
+import { registerCameraTracker } from '../vr/aframe-components/camera-tracker';
 export const registerMarsComponents = (AFRAME: any, THREE: any) => {
     if (!AFRAME || !THREE) return;
 
@@ -10,4 +10,5 @@ export const registerMarsComponents = (AFRAME: any, THREE: any) => {
     registerTerrainWalker(AFRAME, THREE);
     registerRoverSnapper(AFRAME, THREE);
     registerAnimationDelayLoop(AFRAME, THREE);
+    registerCameraTracker(AFRAME, THREE);
 };
