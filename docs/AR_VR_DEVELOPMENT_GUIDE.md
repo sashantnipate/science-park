@@ -1,6 +1,6 @@
 # AR/VR Development Guide
 
-This document outlines the architecture and developer workflow for adding new AR/VR experiences (such as the James Webb Space Telescope explorer, Moon base, etc.) to the Science Park Project.
+This document outlines the architecture and developer workflow for adding new AR/VR experiences to the Science Park Project.
 
 ## Core Architecture
 
@@ -8,28 +8,42 @@ We treat AR/VR capabilities as a modular, shared feature (`src/features/vr/`). D
 
 ### The VR Framework (`src/features/vr`)
 Contains generic tools that ANY 3D environment might need:
-* **`BaseVRScene`**: The standard `<a-scene>` wrapper. Handles A-Frame script injection, lighting configuration, and loading state management.
+* **`BaseVRScene`**: The standard `<a-scene>` wrapper. Handles A-Frame script injection, extras loading, and loading state management.
 * **`VRLoadingScreen`**: The global loading UI.
-* **Component Registry**: Safely registers custom A-Frame components (like movement, snapping, or advanced shaders) globally on app start.
+* **Custom A-Frame components**: Register feature-specific components from the scene entry point by calling `onAFrameLoad`.
 * **Rigs**: Reusable player camera and movement configurations (e.g., `PlayerRig` for ground walking).
+* **Developer tools**: `CameraPosDevTool` and `camera-tracker` for reading and copying camera transforms.
 
-## Developer Plan: Adding a New AR/VR Project (Example: JWST)
+For a code-first reference, see [`src/features/vr/README.md`](../src/features/vr/README.md).
 
-If a developer wants to add a totally separate James Webb Space Telescope project, here is the exact plan they follow:
+## Developer Plan: Adding a New AR/VR Project
+
+If a developer wants to add a separate AR/VR project, follow this plan:
 
 ### Step 1: Create the Feature Directory
-Create `src/features/jwst/components/JWSTScene.tsx`.
+Create a feature folder such as `src/features/jwst/components/JWSTScene.tsx`.
 
 ### Step 2: Utilize the VR Framework
 Wrap the new scene with `<BaseVRScene>`. 
-Provide a custom title for the loading screen via props.
+Provide loading steps and register feature-specific components through `onAFrameLoad`.
 
 ```tsx
 import BaseVRScene from '@/features/vr/components/BaseVRScene';
+import { registerCameraTracker } from '@/features/vr/aframe-components/camera-tracker';
+
+function registerJWSTComponents(AFRAME: any, THREE: any) {
+    registerCameraTracker(AFRAME, THREE);
+}
 
 export default function JWSTScene() {
     return (
-        <BaseVRScene title="James Webb Telescope Loading">
+        <BaseVRScene
+            onAFrameLoad={registerJWSTComponents}
+            modelSteps={[
+                { id: 'stars', label: 'Loading star field' },
+                { id: 'ship', label: 'Loading telescope assets' },
+            ]}
+        >
             {/* Assets go here */}
             {/* Content goes here */}
         </BaseVRScene>
@@ -53,6 +67,42 @@ The developer does **not** need to touch Three.js loading managers or `<Script>`
 
 ### Step 5: (Optional) Register New A-Frame Components
 If JWST requires unique interactions (e.g., opening a solar panel on click):
-1. Write the A-Frame component logic in `src/features/vr/aframe-components/`.
-2. Import and add it to `src/features/vr/registry.ts`.
+1. Write the A-Frame component logic in `src/features/vr/aframe-components/` or a feature-local `aframe-components/` folder.
+2. Import and register it from the feature's scene entry point with `onAFrameLoad`.
 3. Attach the attribute to the `<a-entity>` inside `JWSTScene.tsx`.
+
+## Current Shared Components
+
+### `BaseVRScene`
+
+Use this for all VR scenes that need A-Frame script loading, the global loading overlay, and consistent scene bootstrapping.
+
+Recommended props:
+
+- `modelSteps`: user-facing loading labels.
+- `backgroundImage`: loading screen artwork.
+- `backgroundColor`: fallback scene background when not in AR mode.
+- `fogConfig`: optional A-Frame fog string.
+- `rendererConfig`: renderer flags such as color management and antialiasing.
+- `embedded`: embed scene into the page instead of using a fullscreen experience.
+- `arMode`: enable WebXR-oriented scene setup.
+- `onAFrameLoad`: register custom A-Frame components once scripts are ready.
+
+### `PlayerRig`
+
+Use `PlayerRig` when the experience needs a standard first-person camera with movement controls and an optional reticle.
+
+### `CameraPosDevTool`
+
+Use this during feature development when you need to inspect camera transforms quickly and copy them into scene attributes.
+
+### `camera-tracker`
+
+Use this in rigs that need live camera position events. The component emits `camera-transform-update` events and is already used by the Mars feature.
+
+## Practical Notes
+
+- Keep scene entry files client-side.
+- Prefer small, feature-specific registries instead of global initialization unless several scenes share the same components.
+- Use `modelSteps` to make loading state meaningful to users instead of leaving a blank screen.
+- If you add a new shared VR helper, document it in both `src/features/vr/README.md` and this guide.

@@ -62,7 +62,7 @@ export default function MarsScene() {
                 position="147.19 41.28 -108.81"
                 rotation="8.0 58.8 0.0"
                 terrainId="terrain"
-                enableDevTool={false}
+                enableDevTool={true}
             />
         </BaseVRScene>
     );
