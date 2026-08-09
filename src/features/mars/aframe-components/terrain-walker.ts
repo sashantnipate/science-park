@@ -33,7 +33,6 @@ export const registerTerrainWalker = (AFRAME: any, THREE: any) => {
                 const targetWorldY = groundY + this.data.playerHeight;
 
                 const cameraOffsetY = cameraEl ? cameraEl.object3D.position.y : 0;
-                // Strictly lock height to exact target, no smoothing
                 this.el.object3D.position.y = targetWorldY - cameraOffsetY;
             }
         }

@@ -12,6 +12,7 @@ export const registerDebugTerrain = (AFRAME: any, THREE: any) => {
                             if (node.material) {
                                 node.material.transparent = true;
                                 node.material.opacity = 1.0;
+                                node.material.color = new THREE.Color("#ffb89e");
                                 node.material.side = THREE.DoubleSide;
                                 node.material.roughness = 1.0;
                                 node.material.metalness = 0.0;

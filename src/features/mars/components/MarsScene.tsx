@@ -9,6 +9,8 @@ export default function MarsScene() {
         <BaseVRScene
             onAFrameLoad={registerMarsComponents}
             backgroundImage={getModelUrl('mars-env-loading-image.png')}
+            fogConfig="type: exponential; color: #cf4a27; density: 0.0025"
+            rendererConfig="colorManagement: true; physicallyCorrectLights: true; antialias: true"
             modelSteps={[
                 { id: 'marsSkyTex', label: 'Loading Martian Skybox' },
                 { id: 'terrain', label: 'Generating Martian Terrain' },
@@ -21,14 +23,14 @@ export default function MarsScene() {
 
             <a-sky src="#marsSkyTex" rotation="0 0 0"></a-sky>
 
-            <a-entity light="type: ambient; intensity: 1.2; color: #ffebd1"></a-entity>
+            <a-entity light="type: ambient; intensity: 1.2; color: #ffd6c2"></a-entity>
             <a-entity
                 light="type: directional; intensity: 2.5; color: #ffe3b3; castShadow: true"
                 position="20 40 10"
             ></a-entity>
 
             <a-plane
-                color="#b88a66"
+                color="#cf4a27"
                 rotation="-90 0 0"
                 position="0 -5 0"
                 scale="10000 10000 1"
@@ -62,7 +64,7 @@ export default function MarsScene() {
                 position="147.19 41.28 -108.81"
                 rotation="8.0 58.8 0.0"
                 terrainId="terrain"
-                enableDevTool={true}
+                enableDevTool={false}
             />
         </BaseVRScene>
     );
