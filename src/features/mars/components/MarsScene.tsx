@@ -9,8 +9,8 @@ export default function MarsScene() {
         <BaseVRScene
             onAFrameLoad={registerMarsComponents}
             backgroundImage={getModelUrl('mars-env-loading-image.png')}
-            fogConfig="type: exponential; color: #cf4a27; density: 0.0025"
-            rendererConfig="colorManagement: true; physicallyCorrectLights: true; antialias: true"
+            fogConfig="type: linear; color: #d64622ff; near: 200; far: 1500"
+            rendererConfig="powerPreference: high-performance; precision: mediump; antialias: false; colorManagement: true;"
             modelSteps={[
                 { id: 'marsSkyTex', label: 'Loading Martian Skybox' },
                 { id: 'terrain', label: 'Generating Martian Terrain' },
@@ -21,49 +21,53 @@ export default function MarsScene() {
                 <img id="marsSkyTex" src={getModelUrl('mars-sky.png')} alt="Mars Sky" />
             </a-assets>
 
-            <a-sky src="#marsSkyTex" rotation="0 0 0"></a-sky>
+            <a-sky src="#marsSkyTex" rotation="0 0 0" radius="4500" material="fog: false"></a-sky>
 
-            <a-entity light="type: ambient; intensity: 1.2; color: #ffd6c2"></a-entity>
+            {/* Balanced Martian Ambient & Sun Lighting */}
+            <a-entity light="type: ambient; intensity: 3.0; color: #ffd6c2"></a-entity>
             <a-entity
-                light="type: directional; intensity: 2.5; color: #ffe3b3; castShadow: true"
-                position="20 40 10"
+                light="
+                    type: directional; 
+                    intensity: 2.5; 
+                    color: #fff1e0; 
+                    castShadow: true; 
+                    shadowMapWidth: 1024; 
+                    shadowMapHeight: 1024;
+                    shadowCameraFar: 800;
+                    shadowCameraTop: 300;
+                    shadowCameraBottom: -300;
+                    shadowCameraLeft: -300;
+                    shadowCameraRight: 300;"
+                position="40 100 30"
             ></a-entity>
 
-            <a-plane
-                color="#cf4a27"
-                rotation="-90 0 0"
-                position="0 -5 0"
-                scale="10000 10000 1"
-                material="roughness: 1.0; metalness: 0.0"
-            ></a-plane>
-
-            {/* Mars Landscape Terrain (50x Scale) */}
+            {/* Mars Landscape Terrain */}
             <a-entity
                 id="terrain"
-                debug-terrain=""
                 gltf-model={getModelUrl('mars_landscape.glb')}
                 position="0 0 0"
                 rotation="0 0 0"
-                scale="50 50 50"
+                scale="1000 1000 1000"
+                shadow="cast: false; receive: true"
+                mars-surface="roughness: 0.88; metalness: 0.0"
             ></a-entity>
 
-            {/* Curiosity Rover (Z=180 orientation fix + slope snapper + animation loop) */}
+            {/* Curiosity Rover */}
             <a-entity
                 id="rover"
                 gltf-model={getModelUrl('nasa_curiosity_clean.glb')}
                 rover-snapper="terrain: #terrain; heightOffset: 0.2"
                 animation-mixer="clip: *; loop: once; clampWhenFinished: true; timeScale: 1"
                 animation-delay-loop="delay: 60000"
-                position="-44.99 10 -190.68"
-                rotation="0 0 180"
-                scale="25 25 25"
+                position="-23.62 11.33 97.89"
+                rotation="-25.0 -29.5 0.0"
+                scale="6 6 6"
             ></a-entity>
 
-            {/* Player Rig with Safe Human Eye Level & Surface Boundary Control */}
             <MarsPlayerRig
-                position="147.19 41.28 -108.81"
-                rotation="8.0 58.8 0.0"
+                position="-30.07 -3.57 136.21"
                 terrainId="terrain"
+                playerHeight={13.0}
                 enableDevTool={false}
             />
         </BaseVRScene>
