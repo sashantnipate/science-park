@@ -10,6 +10,14 @@ const experiences = [
     image: '/models/mars-env-loading-image.png',
     status: 'Live' as const,
   },
+  {
+    title: 'Moon Environment',
+    description:
+      'Step onto a procedural lunar surface and explore the Vikram lander and Pragyan rover in a lightweight Moon scene.',
+    href: '/moon-environment',
+    image: '/models/moon-env-loading.png',
+    status: 'New' as const,
+  },
 ];
 
 export const metadata = {

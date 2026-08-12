@@ -59,7 +59,7 @@ export default function MarsScene() {
                 rover-snapper="terrain: #terrain; heightOffset: 0.2"
                 animation-mixer="clip: *; loop: once; clampWhenFinished: true; timeScale: 1"
                 animation-delay-loop="delay: 60000"
-                position="-23.62 11.33 97.89"
+                position="-23.62 1.33 97.89"
                 rotation="-25.0 -29.5 0.0"
                 scale="6 6 6"
             ></a-entity>
