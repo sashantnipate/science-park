@@ -9,19 +9,45 @@ export default function MoonScene() {
         <BaseVRScene
             onAFrameLoad={registerMoonComponents}
             backgroundColor="#000000"
-            fogConfig="type: linear; color: #060606; near: 35; far: 260"
-            rendererConfig="toneMapping: ACESFilmic; exposure: 1.2; shadowMap: pcfsoft; powerPreference: high-performance; colorManagement: true; antialias: true"
+            fogConfig="type: linear; color: #020202; near: 50; far: 300"
+            rendererConfig="toneMapping: ACESFilmic; exposure: 1.4; shadowMap: pcfsoft; powerPreference: high-performance; colorManagement: true; antialias: true"
             modelSteps={[
                 { id: 'sky', label: 'Loading Moon Sky' },
                 { id: 'terrain', label: 'Preparing Lunar Surface' },
                 { id: 'rover', label: 'Positioning Vikram and Pragyan' },
             ]}
             backgroundImage="/models/moon-env-loading.png"
-
         >
-            <a-entity light="type: directional; intensity: 1.8; castShadow: true; shadowMapWidth: 1024; shadowMapHeight: 1024; shadowCameraLeft: -15; shadowCameraRight: 15; shadowCameraTop: 15; shadowCameraBottom: -15; shadowCameraNear: 0.1; shadowCameraFar: 100; shadowBias: -0.0002" position="-30 40 -10"></a-entity>
-            <a-light type="directional" position="0 2 2" intensity="0.25" color="#ffffff"></a-light>
-            <a-light type="hemisphere" color="#ffffff" groundColor="#111111" intensity="0.15"></a-light>
+            {/* MAIN SUNLIGHT: Low-angle directional light for high-contrast, stark lunar shadows */}
+            <a-entity 
+                light="type: directional; 
+                       intensity: 4.0; 
+                       color: #ffffff;
+                       castShadow: true; 
+                       shadowMapWidth: 2048; 
+                       shadowMapHeight: 2048; 
+                       shadowCameraLeft: -20; 
+                       shadowCameraRight: 20; 
+                       shadowCameraTop: 20; 
+                       shadowCameraBottom: -20; 
+                       shadowCameraNear: 0.1; 
+                       shadowCameraFar: 150; 
+                       shadowBias: -0.0001" 
+                position="40 25 -30">
+            </a-entity>
+
+            {/* AMBIENT LIGHTING: Low ground reflectance to mimic space blackness */}
+            <a-light type="hemisphere" color="#dbe8ff" groundColor="#050505" intensity="0.3"></a-light>
+
+            {/* BEHIND-THE-CAMERA FILL LIGHT: Moves with or shines behind player to fill dark faces */}
+            <a-entity position="0 5 10">
+                <a-light 
+                    type="directional" 
+                    intensity="1.2" 
+                    color="#e0e8ff" 
+                    castShadow="false">
+                </a-light>
+            </a-entity>
 
             {/* EARTH MODEL */}
             <a-gltf-model
