@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { Show, SignInButton, SignOutButton, UserButton } from '@clerk/nextjs';
 
 const experiences = [
   {
@@ -28,6 +29,25 @@ export const metadata = {
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center bg-white text-zinc-900">
+      <div className="fixed top-4 right-4 z-50 flex items-center gap-3">
+        <Show when="signed-out">
+          <SignInButton mode="modal">
+            <button className="rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow-sm transition hover:border-zinc-400 hover:bg-zinc-50">
+              Sign in
+            </button>
+          </SignInButton>
+        </Show>
+        <Show when="signed-in">
+          <div className="flex items-center gap-3">
+            <UserButton />
+            <SignOutButton>
+              <button className="rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow-sm transition hover:border-zinc-400 hover:bg-zinc-50">
+                Sign out
+              </button>
+            </SignOutButton>
+          </div>
+        </Show>
+      </div>
       {/* Header */}
       <header className="flex w-full max-w-5xl flex-col items-center gap-3 px-6 pt-20 pb-10 text-center">
         <span className="inline-block rounded-full border border-zinc-200 bg-zinc-50 px-4 py-1 text-xs font-medium tracking-widest text-zinc-500 uppercase">
