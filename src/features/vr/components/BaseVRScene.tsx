@@ -1,6 +1,5 @@
 'use client';
-import { useState, ReactNode } from 'react';
-import Script from 'next/script';
+import { useState, useEffect, ReactNode } from 'react';
 import VRLoadingScreen from './VRLoadingScreen';
 import { useAFrameLoader, ModelStepInput } from '../hooks/useAFrameLoader';
 
@@ -31,24 +30,33 @@ export default function BaseVRScene({
     const [aframeLoaded, setAframeLoaded] = useState(false);
     const [extrasLoaded, setExtrasLoaded] = useState(false);
 
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+
+        // Dynamically import aframe from npm (client-side only)
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore – aframe ships no TS types
+        import('aframe').then(() => {
+            setAframeLoaded(true);
+        });
+    }, []);
+
+    useEffect(() => {
+        if (!aframeLoaded) return;
+
+        // Load aframe-extras only after aframe is ready
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore – aframe-extras ships no TS types
+        import('aframe-extras').then(() => {
+            setExtrasLoaded(true);
+        });
+    }, [aframeLoaded]);
+
     const { logs, isFullyLoaded } = useAFrameLoader(aframeLoaded, modelSteps, onAFrameLoad);
     const scriptsReady = aframeLoaded && extrasLoaded;
 
     return (
         <>
-            <Script
-                src="https://aframe.io/releases/1.7.1/aframe.min.js"
-                strategy="afterInteractive"
-                onLoad={() => setAframeLoaded(true)}
-            />
-            {aframeLoaded && (
-                <Script
-                    src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"
-                    strategy="afterInteractive"
-                    onLoad={() => setExtrasLoaded(true)}
-                />
-            )}
-
             {!isFullyLoaded && (
                 <VRLoadingScreen logs={logs} backgroundImage={backgroundImage} />
             )}
