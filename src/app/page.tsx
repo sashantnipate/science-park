@@ -17,6 +17,14 @@ const experiences = [
       'Step onto a procedural lunar surface and explore the Vikram lander and Pragyan rover in a lightweight Moon scene.',
     href: '/moon-environment',
     image: '/models/moon-env-loading.png',
+    status: 'Live' as const,
+  },
+  {
+    title: 'Solar Eclipse',
+    description:
+      'Track the eclipse alignment, fly through the space scene, and switch between ground and free-fly perspectives.',
+    href: '/solar-eclipse',
+    image: '/models/solar-elipse-env-loading.png',
     status: 'New' as const,
   },
 ];
