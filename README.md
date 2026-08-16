@@ -4,6 +4,11 @@
 
 Science Park is a web-based platform that lets users explore interactive, 3D virtual-reality recreations of real-world scientific locations — starting with the surfaces of Mars and the Moon. It runs entirely in the browser using WebXR and requires no app install or VR headset (though headsets are supported).
 
+| | | |
+|:---:|:---:|:---:|
+| ![Mars](./public/models/mars-env-loading-image.png) | ![Moon](./public/models/moon-env-loading.png) | ![Solar Eclipse](./public/models/solar-elipse-env-loading.png) |
+| Mars Environment | Moon Environment | Solar Eclipse |
+
 ---
 
 ## 🪐 Experiences
@@ -29,6 +34,20 @@ Experience the stark, vacuum environment of the lunar surface.
 - **Atmosphere** — Vacuum-like stark black sky with high-contrast lighting simulating the sun unfiltered by an atmosphere.
 - **Models** — Includes custom moon-specific objects requiring specialized material adjustments and alignment clamps.
 - **Player Movement** — First-person controls adapted for lunar walking experiences, utilizing the shared terrain-walker mechanics combined with specialized moon clamps.
+
+> More environments are planned and can be added to the landing page's `experiences` array.
+
+### Solar Eclipse (`/solar-eclipse`)
+
+Witness a total solar eclipse from the lunar surface — or float freely through space.
+
+![Solar Eclipse](./public/models/solar-elipse-env-loading.png)
+
+- **Eclipse Mechanics** — Custom `eclipse-studio` A-Frame component that tracks the moon's world position against the sun and dynamically shifts the sky colour as the moon enters alignment, producing realistic umbra darkening.
+- **Diamond-Ring Flare** — A flare sphere near the sun's limb fades in precisely when the moon's x-offset is between 2–18 units, recreating the "diamond ring" effect.
+- **Dual Camera System** — Two switchable cameras: a **sidewise space view** (free-fly, WASD + look controls) and a **ground surface POV** (locked, observer-level). Toggle button is pinned to the bottom-left corner.
+- **Textures** — All textures (sun lava, moon surface, earth atmosphere) loaded from jsDelivr CDN with CORS headers.
+- **Dev Tooling** — `CameraPosDevTool` overlay (dev mode only) shows live camera position/rotation and a copy-to-clipboard button for rapid camera tuning.
 
 > More environments are planned and can be added to the landing page's `experiences` array.
 
@@ -58,6 +77,8 @@ src/
 │   │   └── page.tsx                    # Mars scene entry point
 │   ├── moon-environment/
 │   │   └── page.tsx                    # Moon scene entry point
+│   ├── solar-eclipse/
+│   │   └── page.tsx                    # Solar Eclipse scene entry point
 │   ├── sign-in/
 │   │   └── page.tsx                    # Authentication sign-in page
 │   └── sign-up/
@@ -74,10 +95,14 @@ src/
 │   │   ├── aframe-components/          # Mars-specific A-Frame scripts (rover, walker)
 │   │   └── registry.ts                 # Mars A-Frame component registry
 │   │
-│   └── moon/                           # Moon-specific feature module
-│       ├── components/                 # Components specific to the Moon experience
-│       ├── aframe-components/          # Moon scripts (materials, clamping, terrain)
-│       └── registry.ts                 # Moon A-Frame component registry
+│   ├── moon/                           # Moon-specific feature module
+│   │   ├── components/                 # Components specific to the Moon experience
+│   │   ├── aframe-components/          # Moon scripts (materials, clamping, terrain)
+│   │   └── registry.ts                 # Moon A-Frame component registry
+│   │
+│   └── solar-eclipse/                  # Solar Eclipse feature module
+│       ├── components/                 # SolarEclipseScene component
+│       └── registry.ts                 # eclipse-studio A-Frame component registry
 │
 └── lib/
     └── asset-resolver.ts               # Resolves model paths to /models/* public URLs
@@ -102,7 +127,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the experience directory, then click into **Mars Environment** or **Moon Environment**.
+Open [http://localhost:3000](http://localhost:3000) to see the experience directory, then click into **Mars Environment**, **Moon Environment**, or **Solar Eclipse**.
 
 ### Production Build
 
