@@ -8,7 +8,7 @@ const experiences = [
     description:
       'Walk the rust-red terrain of Mars alongside the Curiosity Rover. Experience Martian fog, dramatic lighting, and a faithful recreation of the planetary surface.',
     href: '/mars-environment',
-    image: '/models/mars-env-loading-image.png',
+    image: '/models/mars/mars-env-loading-image.png',
     status: 'Live' as const,
   },
   {
@@ -16,7 +16,7 @@ const experiences = [
     description:
       'Step onto a procedural lunar surface and explore the Vikram lander and Pragyan rover in a lightweight Moon scene.',
     href: '/moon-environment',
-    image: '/models/moon-env-loading.png',
+    image: '/models/moon/moon-env-loading.png',
     status: 'Live' as const,
   },
   {
@@ -24,7 +24,7 @@ const experiences = [
     description:
       'Track the eclipse alignment, fly through the space scene, and switch between ground and free-fly perspectives.',
     href: '/solar-eclipse',
-    image: '/models/solar-elipse-env-loading.png',
+    image: '/models/solar-eclipse/solar-elipse-env-loading.png',
     status: 'New' as const,
   },
 ];

@@ -37,6 +37,22 @@ export function useAFrameLoader(
         const AFRAME = (window as any).AFRAME;
         const THREE = (window as any).THREE;
 
+        if (AFRAME) {
+            // Monkey-patch registerComponent to prevent duplicate registration runtime crashes during Fast Refresh
+            if (!AFRAME.originalRegisterComponent) {
+                AFRAME.originalRegisterComponent = AFRAME.registerComponent;
+                AFRAME.registerComponent = function (name: string, definition: any) {
+                    if (AFRAME.components && AFRAME.components[name]) {
+                        console.warn(
+                            `[A-Frame] Component "${name}" is already registered. Skipping duplicate registration.`
+                        );
+                        return AFRAME.components[name];
+                    }
+                    return AFRAME.originalRegisterComponent.call(this, name, definition);
+                };
+            }
+        }
+
         if (AFRAME && THREE && onAFrameLoad) {
             onAFrameLoad(AFRAME, THREE);
         }

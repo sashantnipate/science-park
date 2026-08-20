@@ -3,6 +3,7 @@
 import BaseVRScene from '@/features/vr/components/BaseVRScene';
 import MoonPlayerRig from './MoonPlayerRig';
 import { registerMoonComponents } from '../registry';
+import { getModelUrl } from '@/lib/asset-resolver';
 
 export default function MoonScene() {
     return (
@@ -16,10 +17,10 @@ export default function MoonScene() {
                 { id: 'terrain', label: 'Preparing Lunar Surface' },
                 { id: 'rover', label: 'Positioning Vikram and Pragyan' },
             ]}
-            backgroundImage="/models/moon-env-loading.png"
+            backgroundImage={getModelUrl('moon/moon-env-loading.png')}
         >
             {/* MAIN SUNLIGHT: Low-angle directional light for high-contrast, stark lunar shadows */}
-            <a-entity 
+            <a-entity
                 light="type: directional; 
                        intensity: 4.0; 
                        color: #ffffff;
@@ -32,7 +33,7 @@ export default function MoonScene() {
                        shadowCameraBottom: -20; 
                        shadowCameraNear: 0.1; 
                        shadowCameraFar: 150; 
-                       shadowBias: -0.0001" 
+                       shadowBias: -0.0001"
                 position="40 25 -30">
             </a-entity>
 
@@ -41,17 +42,17 @@ export default function MoonScene() {
 
             {/* BEHIND-THE-CAMERA FILL LIGHT: Moves with or shines behind player to fill dark faces */}
             <a-entity position="0 5 10">
-                <a-light 
-                    type="directional" 
-                    intensity="1.2" 
-                    color="#e0e8ff" 
+                <a-light
+                    type="directional"
+                    intensity="1.2"
+                    color="#e0e8ff"
                     castShadow="false">
                 </a-light>
             </a-entity>
 
             {/* EARTH MODEL */}
             <a-gltf-model
-                src="/models/earth.glb"
+                src={getModelUrl('earth.glb')}
                 position="0 8 -30"
                 rotation="-30 190 0"
                 scale="0.1 0.1 0.1"
@@ -61,7 +62,7 @@ export default function MoonScene() {
             {/* MOON TERRAIN MODEL */}
             <a-gltf-model
                 id="moonTerrain"
-                src="/models/moon_surface.glb"
+                src={getModelUrl('moon/moon_surface.glb')}
                 position="0 0 0"
                 rotation="0 0 0"
                 scale="1 1 1"
@@ -70,7 +71,7 @@ export default function MoonScene() {
 
             {/* VIKRAM LANDER MODEL */}
             <a-gltf-model
-                src="/models/vikram_lander.glb"
+                src={getModelUrl('moon/vikram_lander.glb')}
                 position="0 0 -0.05"
                 rotation="0 180 0"
                 scale="0.03 0.03 0.03"
@@ -80,7 +81,7 @@ export default function MoonScene() {
 
             {/* PRAGYAN ROVER MODEL */}
             <a-gltf-model
-                src="/models/pragyan_rover.glb"
+                src={getModelUrl('moon/pragyan_rover.glb')}
                 position="0.10 0.02 0.15"
                 rotation="-5.4 11.6 0.0"
                 scale="0.0003 0.0003 0.0003"

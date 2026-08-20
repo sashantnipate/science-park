@@ -46,7 +46,7 @@ export default function SolarEclipseScene() {
                 antialias: false;
                 colorManagement: true;
             "
-            backgroundImage={getModelUrl('solar-elipse-env-loading.png')}
+            backgroundImage={getModelUrl('solar-eclipse/solar-elipse-env-loading.png')}
             modelSteps={[
                 {
                     id: 'assets',

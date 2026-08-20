@@ -8,7 +8,7 @@ export default function MarsScene() {
     return (
         <BaseVRScene
             onAFrameLoad={registerMarsComponents}
-            backgroundImage={getModelUrl('mars-env-loading-image.png')}
+            backgroundImage={getModelUrl('mars/mars-env-loading-image.png')}
             fogConfig="type: linear; color: #d64622ff; near: 200; far: 1500"
             rendererConfig="powerPreference: high-performance; precision: mediump; antialias: false; colorManagement: true;"
             modelSteps={[
@@ -18,7 +18,7 @@ export default function MarsScene() {
             ]}
         >
             <a-assets timeout="120000">
-                <img id="marsSkyTex" src={getModelUrl('mars-sky.png')} alt="Mars Sky" />
+                <img id="marsSkyTex" src={getModelUrl('mars/mars-sky.png')} alt="Mars Sky" />
             </a-assets>
 
             <a-sky src="#marsSkyTex" rotation="0 0 0" radius="4500" material="fog: false"></a-sky>
@@ -44,7 +44,7 @@ export default function MarsScene() {
             {/* Mars Landscape Terrain */}
             <a-entity
                 id="terrain"
-                gltf-model={getModelUrl('mars_landscape.glb')}
+                gltf-model={getModelUrl('mars/mars_landscape.glb')}
                 position="0 0 0"
                 rotation="0 0 0"
                 scale="1000 1000 1000"
@@ -55,7 +55,7 @@ export default function MarsScene() {
             {/* Curiosity Rover */}
             <a-entity
                 id="rover"
-                gltf-model={getModelUrl('nasa_curiosity_clean.glb')}
+                gltf-model={getModelUrl('mars/nasa_curiosity_clean.glb')}
                 rover-snapper="terrain: #terrain; heightOffset: 0.2"
                 animation-mixer="clip: *; loop: once; clampWhenFinished: true; timeScale: 1"
                 animation-delay-loop="delay: 60000"
