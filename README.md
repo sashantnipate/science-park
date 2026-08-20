@@ -2,11 +2,11 @@
 
 **Immersive WebXR science environments built with Next.js and A-Frame.**
 
-Science Park is a web-based platform that lets users explore interactive, 3D virtual-reality recreations of real-world scientific locations — starting with the surfaces of Mars and the Moon. It runs entirely in the browser using WebXR and requires no app install or VR headset (though headsets are supported).
+Science Park is a browser-based, virtual-reality platform that allows users to explore interactive, 3D reconstructions of scientific environments. It runs entirely in the browser using WebXR—no app installation or VR headset is required, though headsets are supported.
 
 | | | |
 |:---:|:---:|:---:|
-| ![Mars](./public/models/mars-env-loading-image.png) | ![Moon](./public/models/moon-env-loading.png) | ![Solar Eclipse](./public/models/solar-elipse-env-loading.png) |
+| ![Mars](./public/models/mars/mars-env-loading-image.png) | ![Moon](./public/models/moon/moon-env-loading.png) | ![Solar Eclipse](./public/models/solar-eclipse/solar-elipse-env-loading.png) |
 | Mars Environment | Moon Environment | Solar Eclipse |
 
 ---
@@ -17,7 +17,7 @@ Science Park is a web-based platform that lets users explore interactive, 3D vir
 
 Walk the Martian surface alongside NASA's Curiosity Rover.
 
-![Mars Environment](./public/models/mars-env-loading-image.png)
+![Mars Environment](./public/models/mars/mars-env-loading-image.png)
 
 - **Terrain** — A high-detail GLB landscape model scaled 50× with custom material tinting (`#ffb89e`) and double-sided rendering.
 - **Atmosphere** — Exponential fog (`#cf4a27`), a Mars skybox texture, physically correct lighting, and a warm ambient/directional light rig.
@@ -28,7 +28,7 @@ Walk the Martian surface alongside NASA's Curiosity Rover.
 
 Experience the stark, vacuum environment of the lunar surface.
 
-![Moon Environment](./public/models/moon-env-loading.png)
+![Moon Environment](./public/models/moon/moon-env-loading.png)
 
 - **Terrain** — A detailed lunar terrain environment with corresponding lighting and atmospheric configuration.
 - **Atmosphere** — Vacuum-like stark black sky with high-contrast lighting simulating the sun unfiltered by an atmosphere.
@@ -41,7 +41,7 @@ Experience the stark, vacuum environment of the lunar surface.
 
 Witness a total solar eclipse from the lunar surface — or float freely through space.
 
-![Solar Eclipse](./public/models/solar-elipse-env-loading.png)
+![Solar Eclipse](./public/models/solar-eclipse/solar-elipse-env-loading.png)
 
 - **Eclipse Mechanics** — Custom `eclipse-studio` A-Frame component that tracks the moon's world position against the sun and dynamically shifts the sky colour as the moon enters alignment, producing realistic umbra darkening.
 - **Diamond-Ring Flare** — A flare sphere near the sun's limb fades in precisely when the moon's x-offset is between 2–18 units, recreating the "diamond ring" effect.
