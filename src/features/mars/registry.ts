@@ -3,7 +3,7 @@ import { registerRoverSnapper } from './aframe-components/rover-snapper';
 import { registerDebugTerrain } from './aframe-components/debug-terrain';
 import { registerAnimationDelayLoop } from './aframe-components/animation-delay-loop';
 import { registerCameraTracker } from '../vr/aframe-components/camera-tracker';
-import { registerRoverProximityTrigger } from './aframe-components/rover-proximity-trigger';
+import { registerRoverProximityTrigger } from './aframe-components/rover/rover-proximity-trigger';
 
 export const registerMarsComponents = (
     AFRAME: any,
