@@ -233,6 +233,12 @@ export const registerRoverProximityTrigger = (AFRAME: any, THREE: any) => {
                 this.animationMixer.stopAllAction();
                 this.animationMixer = null;
             }
+
+            window.dispatchEvent(
+                new CustomEvent('rover-mode-change', {
+                    detail: { isDriving: false }
+                })
+            );
         },
 
         enterRoverMode: function (this: any) {
@@ -314,6 +320,12 @@ export const registerRoverProximityTrigger = (AFRAME: any, THREE: any) => {
                     roverEl: this.el
                 },
                 true
+            );
+
+            window.dispatchEvent(
+                new CustomEvent('rover-mode-change', {
+                    detail: { isDriving: true }
+                })
             );
         },
 
