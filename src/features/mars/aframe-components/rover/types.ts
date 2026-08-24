@@ -36,6 +36,7 @@ export interface RoverContext {
         a: boolean;
         d: boolean;
     };
+
     onKeyDown: (event: KeyboardEvent) => void;
     onKeyUp: (event: KeyboardEvent) => void;
 
@@ -64,7 +65,14 @@ export interface RoverContext {
     cameraLookMatrix: any;
     cameraTargetQuaternion: any;
 
-    // Shared Methods (bound to the component/context)
+    // =================================================
+    // ROVER AUDIO
+    // =================================================
+
+    motorAudio: HTMLAudioElement | null;
+    motorAudioStarted: boolean;
+
+    // Shared Methods
     enterRoverMode: () => void;
     setupUI: () => void;
 }
