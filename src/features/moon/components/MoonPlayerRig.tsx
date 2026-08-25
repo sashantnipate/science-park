@@ -24,6 +24,7 @@ export default function MoonPlayerRig({
             near={0.01}
             far={150}
             movementControls="speed: 0.005; fly: false;"
+            cameraParentScale={0.03}
             extraRigAttributes={{
                 'moon-ground-clamping': 'eyeHeight: 0.03',
             }}
@@ -32,6 +33,7 @@ export default function MoonPlayerRig({
             }}
         >
             {enableDevTool && <CameraPosDevTool />}
+
             {children || (
                 <a-entity position="0 0 -1">
                     <a-ring
@@ -39,7 +41,7 @@ export default function MoonPlayerRig({
                         radius-outer="0.02"
                         color="#ffffff"
                         material="shader: flat; opacity: 0.8"
-                    ></a-ring>
+                    />
                 </a-entity>
             )}
         </PlayerRig>
